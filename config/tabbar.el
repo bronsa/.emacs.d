@@ -33,6 +33,11 @@
                 "Magit")
                ;; ((memq major-mode '(mu4e-main-mode mu4e-view-mode mu4e-compose-mode mu4e-headers-mode message-mode mail-mode))
                ;;  "Mail")
+               ;; bronsacommander: agent terminals, and its own views
+               ((bound-and-true-p bc-session-id)
+                "Agents")
+               ((string-prefix-p "bc-" (symbol-name major-mode))
+                "bc")
                ((eq major-mode 'erc-mode)
                 "IRC")
                ((eq major-mode 'dired-mode)
@@ -115,6 +120,7 @@
                                       (equal "nil" (buffer-name b))))
                              (memq (buffer-local-value 'major-mode b)
                                    '(mu4e-main-mode mu4e-view-mode mu4e-compose-mode mu4e-headers-mode message-mode mail-mode))
+                             (equal "*bcd*" (buffer-name b)) ; the daemon's log
                              (string-match "\\*draft\\*.*" (buffer-name b))
                              (string-match "\\*JDEE.*\\*" (buffer-name b))
                              (string-match "\\*EGLOT.*\\*" (buffer-name b))

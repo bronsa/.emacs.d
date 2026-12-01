@@ -150,6 +150,17 @@
 ;;  :foreground "gray40"
 ;;  :weight 'normal)
 
+(defun mode-line-bottom-right-p ()
+  "Non-nil in the frame's bottom-right window (where the clock goes)."
+  (equal (cddr (window-pixel-edges))
+         (cddr (window-pixel-edges (frame-root-window)))))
+
+(defun mode-line-bc ()
+  "bronsacommander's indicator (bc● / bc[2? 1⚠ 2●]), or \"\" without bc-mode."
+  (if (and (bound-and-true-p bc-mode) (boundp 'bc-mode-line-string))
+      bc-mode-line-string
+    ""))
+
 (defun mode-line-fill (reserve)
   "Return empty space using FACE and leaving RESERVE space on the right."
   (when
@@ -231,10 +242,13 @@
   '(:eval (if (eglot-managed-p) " "))
   '(:eval (if (eglot-managed-p) (eglot--mode-line-format)))
 
-  (mode-line-fill 18)
+  ;; the right-aligned part (bc's indicator and the clock) only shows in the
+  ;; bottom-right window, so reserve room for bc's part there
+  '(:eval (mode-line-fill (+ 18 (if (mode-line-bottom-right-p) (string-width (mode-line-bc)) 0))))
 
-  '(:eval (if (equal (cddr (window-pixel-edges))
-                     (cddr (window-pixel-edges (frame-root-window))))
+  '(:eval (when (mode-line-bottom-right-p) (mode-line-bc)))
+
+  '(:eval (if (mode-line-bottom-right-p)
               (propertize (format-time-string " %d/%m/%Y %H:%M")
                           'help-echo "time")))
 
