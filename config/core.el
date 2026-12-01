@@ -237,7 +237,8 @@ pair.
         tabbar
         bindings
         defuns
-        java))
+        java
+        bronsacommander))
 
 (dolist (config-file config-files)
   (load-config-file (concat (symbol-name config-file) ".el")))
