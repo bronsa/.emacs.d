@@ -9,7 +9,6 @@
   (when (file-directory-p lisp-dir)
     (add-to-list 'load-path lisp-dir)
     (require 'bc)
-    (bc-mode 1)
-    (global-set-key (kbd "C-c b e") #'bc-events)
-    (global-set-key (kbd "C-c b s") #'bc-say)
-    (global-set-key (kbd "C-c b S") #'bc-start)))
+    ;; bc-mode binds C-c b (the *bc* status buffer: everything else is a
+    ;; transient from there) and C-c B (from a file: findings, its session)
+    (bc-mode 1)))
