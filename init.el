@@ -1,4 +1,8 @@
-	;; (toggle-debug-on-error)
+;;; -*- lexical-binding: nil -*-
+;; (toggle-debug-on-error)
+
+;; most of this config and some libs predate lexical-binding cookies
+(setq warning-suppress-log-types '((files missing-lexbind-cookie)))
 
 (setq dotfiles-dir (file-name-directory (or (buffer-file-name) load-file-name)))
 (setq dotfiles-lib-dir (concat dotfiles-dir "libs/"))
@@ -167,7 +171,10 @@
  '(tuareg-font-lock-operator-face ((t (:foreground "color-130"))))
  '(undo-tree-visualizer-active-branch-face ((t (:foreground "color-250" :weight bold)))))
 
-(byte-recompile-directory (expand-file-name "~/.emacs.d") 0)
+;; libs/ has test and support files that can never compile here: keep
+;; their errors in *Compile-Log* without popping it up on every start
+(let ((warning-minimum-level :emergency))
+  (byte-recompile-directory (expand-file-name "~/.emacs.d") 0))
 (delete-file (expand-file-name "~/.emacs.d/init.elc"))
 
 (put 'overwrite-mode 'disabled nil)

@@ -176,6 +176,9 @@
             (lambda (k str &rest args)
               (let ((process-connection-type nil))
                 (let ((proc (start-process "clip.exe" "*copy*" "clip.exe")))
+                  ;; clip.exe reads UTF-8 as the OEM codepage, but takes UTF-16
+                  ;; (no BOM: it would end up in the clipboard)
+                  (set-process-coding-system proc 'utf-16le 'utf-16le)
                   (process-send-string proc str)
                   (process-send-eof proc)))
               (apply k str args)))
