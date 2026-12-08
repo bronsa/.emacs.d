@@ -33,11 +33,14 @@
                 "Magit")
                ;; ((memq major-mode '(mu4e-main-mode mu4e-view-mode mu4e-compose-mode mu4e-headers-mode message-mode mail-mode))
                ;;  "Mail")
-               ;; bronsacommander: agent terminals, and its own views
+               ;; brace-commander: the three views, agents, everything else
+               ((and (fboundp 'bc-buffer-group) (bc-buffer-group)))
                ((bound-and-true-p bc-session-id)
                 "Agents")
-               ((string-prefix-p "bc-" (symbol-name major-mode))
+               ((memq major-mode '(bc-work-mode bc-reviews-mode bc-tickets-mode))
                 "bc")
+               ((string-prefix-p "bc-" (symbol-name major-mode))
+                "bc items")
                ((eq major-mode 'erc-mode)
                 "IRC")
                ((eq major-mode 'dired-mode)
