@@ -2,7 +2,7 @@
 ;; bronsacommander: emacs client for the local bcd daemon.
 ;; Loaded only if the checkout exists, so this config still works on machines without it.
 
-(defvar bronsacommander-dir (expand-file-name "~/bronsacommander")
+(defvar bronsacommander-dir (expand-file-name "~/src/bronsacommander-slim")
   "Where the bronsacommander repo is checked out.")
 
 (let ((lisp-dir (expand-file-name "emacs" bronsacommander-dir)))
